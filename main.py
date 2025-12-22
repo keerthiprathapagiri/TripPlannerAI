@@ -1,23 +1,8 @@
-from langchain_core.messages import HumanMessage
-from graph.workflow import build_workflow
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from api.routes import router
 
+app = FastAPI(title="AI Travel Planner")
 
-def travel_planner(user_request: str):
-    print(f"Initial Request: {user_request}\n")
-
-    app = build_workflow()
-
-    state = {
-        "messages": [HumanMessage(content=user_request)],
-        "city": "",
-        "interests": [],
-        "itinerary": "",
-    }
-
-    for _ in app.stream(state):
-        pass
-
-
-if __name__ == "__main__":
-    user_request = "I want to plan a day trip"
-    travel_planner(user_request)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+app.include_router(router)

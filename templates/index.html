@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Plan Smarter.<br><span>Travel Better with AI</span></h1>
+    <p>Personalized itineraries powered by Groq AI</p>
+
+    <form id="planner-form" class="form">
+      <input id="city" placeholder="Destination city" required>
+
+      <select id="days">
+        <option value="1">1 Day</option>
+        <option value="3">3 Days</option>
+        <option value="5">5 Days</option>
+      </select>
+
+      <select id="style">
+        <option>Relaxed</option>
+        <option>Adventure</option>
+        <option>Culture</option>
+      </select>
+
+      <button type="submit">Generate Trip</button>
+    </form>
+
+    <div id="loading" class="hidden">Planning your trip...</div>
+  </div>
+
+  <div class="hero-image">
+    <img src="{{ url_for('static', filename='images/hero.jpg') }}">
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result-section" class="result-section hidden">
+  <h2>Your AI Travel Plan ✨</h2>
+  <div id="result" class="result-box"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" class="info-section">
+  <img src="{{ url_for('static', filename='images/explore.jpg') }}">
+  <div>
+    <h2>The Joy of Exploring</h2>
+    <p>Discover cultures, cuisines, and unforgettable places.</p>
+  </div>
+</section>
+
+<!-- ORGANIZE -->
+<section id="organize" class="info-section">
+  <img src="{{ url_for('static', filename='images/organize.jpg') }}">
+  <div>
+    <h2>Stay Organized</h2>
+    <p>Plan smarter with maps, budgets, and schedules.</p>
+  </div>
+</section>
+
+<!-- RESPONSIBLE -->
+<section id="responsible" class="info-section">
+  <img src="{{ url_for('static', filename='images/reponsible.jpg') }}">
+  <div>
+    <h2>Travel Responsibly</h2>
+    <p>Eco-friendly, community-first travel experiences.</p>
+  </div>
+</section>
+
+<!-- ADVENTURE -->
+<section id="adventure" class="info-section">
+  <img src="{{ url_for('static', filename='images/adventure.jpg') }}">
+  <div>
+    <h2>Adventure Awaits</h2>
+    <blockquote>
+      “The world is a book, and those who do not travel read only one page.”
+    </blockquote>
+  </div>
+</section>
+
+{% endblock %}

@@ -29,11 +29,6 @@ def input_interest(state: PlannerState) -> PlannerState:
 
 
 def create_itinerary(state: PlannerState) -> PlannerState:
-    print(
-        f"\nCreating itinerary for {state['city']} "
-        f"based on interests: {', '.join(state['interests'])}"
-    )
-
     response = llm.invoke(
         itinerary_prompt.format_messages(
             city=state["city"],
@@ -41,11 +36,8 @@ def create_itinerary(state: PlannerState) -> PlannerState:
         )
     )
 
-    print("\nFinal Itinerary:\n")
-    print(response.content)
-
     return {
         **state,
         "itinerary": response.content,
-        "messages": state["messages"] + [AIMessage(content=response.content)]
+        "messages": state["messages"] + [AIMessage(content=response.content)],
     }

@@ -4,3 +4,10 @@ langchain-community
 langchain-groq
 langgraph
 python-dotenv
+streamlit
+fastapi 
+uvicorn 
+jinja2 
+python-multipart
+flask
+openai
