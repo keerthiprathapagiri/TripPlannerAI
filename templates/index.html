@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
 
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop playsinline class="video-bg">
+  <source src="{{ url_for('static', filename='video.mp4') }}" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
 <!-- HERO -->
 <section id="home" class="hero">
   <div class="hero-content">
@@ -12,7 +19,9 @@
 
       <select id="days">
         <option value="1">1 Day</option>
+        <option value="2">2 Days</option>
         <option value="3">3 Days</option>
+        <option value="4">4 Days</option>
         <option value="5">5 Days</option>
       </select>
 
@@ -20,6 +29,7 @@
         <option>Relaxed</option>
         <option>Adventure</option>
         <option>Culture</option>
+        <option>Family trip</option>
       </select>
 
       <button type="submit">Generate Trip</button>
