@@ -121,20 +121,6 @@ Score Calculation
 Credibility Verdict
      ↓
 Result & Explanation
-```
-
-The engine evaluates several characteristics of the article, including:
-
-- Clickbait phrases
-- Excessive punctuation
-- ALL-CAPS usage
-- Credibility-related phrases
-- Emotional language
-- Word repetition
-- Article length
-
-Each rule contributes to the final score, making every prediction transparent and explainable.
-
 ---
 
 ## 🚀 Future Improvements
